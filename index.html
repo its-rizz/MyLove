@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Smile Kit - Made Only for You</title>
+  <style>
+    :root {
+      --pink: #ff9fbd;
+      --rose: #ffd5df;
+      --lavender: #d9c7ff;
+      --cream: #fff8ed;
+      --peach: #ffd8b8;
+      --blue: #c8ecff;
+      --ink: #4d3540;
+      --muted: #7d6570;
+      --white: rgba(255, 255, 255, .76);
+      --shadow: 0 18px 60px rgba(161, 93, 122, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 255, 255, .95), transparent 28%),
+        radial-gradient(circle at 82% 14%, rgba(200, 236, 255, .72), transparent 26%),
+        linear-gradient(135deg, #fff8ed 0%, #ffe6ee 38%, #eee3ff 72%, #dff5ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.opened .welcome {
+      opacity: 0;
+      transform: translateY(-18px) scale(.98);
+      pointer-events: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floaty {
+      position: absolute;
+      opacity: .62;
+      animation: drift var(--speed, 12s) ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(255, 143, 181, .18));
+    }
+
+    .heart {
+      width: var(--size, 26px);
+      height: var(--size, 26px);
+      background: var(--color, #ff9fbd);
+      transform: rotate(45deg);
+      border-radius: 6px;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -50%; }
+    .heart::after { top: -50%; }
+
+    .cloud {
+      width: var(--size, 72px);
+      height: calc(var(--size, 72px) * .42);
+      background: rgba(255, 255, 255, .78);
+      border-radius: 999px;
+      box-shadow: 20px -10px 0 rgba(255, 255, 255, .75), 42px 2px 0 rgba(255, 255, 255, .7);
+    }
+
+    .star {
+      font-size: var(--size, 22px);
+      color: #ffc86b;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+      50% { transform: translate3d(18px, -26px, 0) rotate(calc(var(--rot, 0deg) + 10deg)); }
+    }
+
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 115%, #ffc56f 0 11%, transparent 11.5%),
+        linear-gradient(180deg, #fff5fa 0%, #ffe2ea 54%, #f0e8ff 100%);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .welcome::before,
+    .welcome::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(90deg, rgba(255, 219, 232, .9), rgba(255, 249, 239, .76));
+      transition: transform .9s cubic-bezier(.7, 0, .2, 1);
+      z-index: -1;
+    }
+
+    .welcome::before { left: 0; transform-origin: left; }
+    .welcome::after { right: 0; transform-origin: right; }
+    body.opened .welcome::before { transform: translateX(-100%); }
+    body.opened .welcome::after { transform: translateX(100%); }
+
+    .welcome-card {
+      width: min(680px, 100%);
+      text-align: center;
+      padding: clamp(34px, 7vw, 76px) clamp(22px, 6vw, 62px);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .58);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .72);
+      backdrop-filter: blur(14px);
+      position: relative;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+      font-size: clamp(3rem, 12vw, 6.8rem);
+      line-height: .95;
+      margin-bottom: 20px;
+      color: #d95b89;
+      text-shadow: 0 8px 0 rgba(255, 255, 255, .85);
+    }
+
+    h2 {
+      font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.05;
+      color: #c94d7c;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .lead {
+      font-size: clamp(1.1rem, 2.6vw, 1.38rem);
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .tiny {
+      font-size: .88rem;
+      color: #9b7483;
+      margin: 16px 0 0;
+    }
+
+    .primary-btn,
+    .soft-btn,
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff78a8, #ffb277);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(222, 93, 130, .28);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .primary-btn {
+      animation: glow 1.9s ease-in-out infinite;
+      margin-top: 14px;
+    }
+
+    .soft-btn {
+      background: rgba(255, 255, 255, .72);
+      color: #bf4c78;
+      border: 1px solid rgba(255, 159, 189, .45);
+      box-shadow: 0 10px 24px rgba(161, 93, 122, .12);
+    }
+
+    .primary-btn:hover,
+    .soft-btn:hover,
+    .icon-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(222, 93, 130, .25);
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 12px 26px rgba(222, 93, 130, .25); }
+      50% { box-shadow: 0 12px 40px rgba(255, 99, 154, .52); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: clamp(72px, 10vw, 116px) clamp(18px, 5vw, 64px);
+      display: grid;
+      align-items: center;
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, .54);
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      padding: clamp(22px, 4vw, 44px);
+    }
+
+    .center { text-align: center; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .mood-card,
+    .gift,
+    .plan-card,
+    .reason-card {
+      min-height: 132px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(255, 255, 255, .92);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(143, 84, 111, .1);
+      transition: transform .22s ease, opacity .22s ease, filter .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mood-card:hover,
+    .gift:hover,
+    .plan-card:hover {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+
+    .mood-card .emoji,
+    .gift .emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .mood-grid.has-choice .mood-card:not(.selected) {
+      filter: blur(1px);
+      opacity: .48;
+    }
+
+    .mood-card.selected {
+      transform: scale(1.04);
+      outline: 3px solid rgba(255, 120, 168, .35);
+    }
+
+    .typed-box,
+    .hug-result,
+    .random-reason,
+    .promise-note,
+    .game-complete {
+      min-height: 78px;
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 248, 237, .72);
+      border: 1px dashed rgba(217, 91, 137, .35);
+      color: #9d4269;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .hug-zone {
+      display: grid;
+      place-items: center;
+      gap: 22px;
+    }
+
+    .big-heart {
+      width: 148px;
+      height: 148px;
+      background: linear-gradient(135deg, #ff77a6, #ffb06f);
+      transform: rotate(45deg);
+      border-radius: 26px;
+      position: relative;
+      box-shadow: 0 0 60px rgba(255, 125, 167, .42);
+      animation: heartbeat 1.3s ease-in-out infinite;
+    }
+
+    .big-heart::before,
+    .big-heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .big-heart::before { left: -50%; }
+    .big-heart::after { top: -50%; }
+
+    .hug-face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transform: rotate(-45deg);
+      font-size: 2.2rem;
+      z-index: 2;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      30% { transform: rotate(45deg) scale(1.12); }
+      48% { transform: rotate(45deg) scale(1.04); }
+    }
+
+    .reasons-grid {
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+
+    .reason-card {
+      perspective: 800px;
+      min-height: 146px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .reason-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform .55s ease;
+      transform-style: preserve-3d;
+    }
+
+    .reason-card.flipped .reason-inner {
+      transform: rotateY(180deg);
+    }
+
+    .reason-front,
+    .reason-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      backface-visibility: hidden;
+      border: 1px solid rgba(255, 255, 255, .92);
+      box-shadow: 0 10px 28px rgba(143, 84, 111, .1);
+    }
+
+    .reason-front {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .8), rgba(255, 213, 223, .74));
+      color: #c94d7c;
+      font-weight: 900;
+    }
+
+    .reason-back {
+      background: linear-gradient(135deg, #fff8ed, #e9ddff);
+      transform: rotateY(180deg);
+      color: #7e4960;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .memory-strip {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 22px 4px 16px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .memory {
+      flex: 0 0 min(292px, 82vw);
+      scroll-snap-align: center;
+      background: #fffaf3;
+      padding: 14px 14px 20px;
+      border-radius: 8px;
+      box-shadow: 0 16px 34px rgba(119, 71, 92, .16);
+      transform: rotate(var(--tilt, -2deg));
+      transition: transform .22s ease;
+    }
+
+    .memory:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .photo {
+      aspect-ratio: 1 / .75;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .9), transparent 23%),
+        linear-gradient(135deg, var(--blue), var(--rose));
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo::after {
+      content: "sparkle memory";
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: .72rem;
+      color: rgba(77, 53, 64, .45);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .gift.opened {
+      background: linear-gradient(135deg, #fff8ed, #ffdce7);
+      animation: pop .35s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(.96); }
+      65% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .game-board {
+      min-height: 390px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(200, 236, 255, .45), rgba(255, 255, 255, .45));
+      border: 1px solid rgba(255, 255, 255, .82);
+      position: relative;
+      overflow: hidden;
+      margin-top: 26px;
+    }
+
+    .bad-cloud {
+      position: absolute;
+      min-width: 118px;
+      padding: 16px 18px;
+      border-radius: 999px;
+      background: #858ca3;
+      color: white;
+      font-weight: 900;
+      box-shadow: 16px 10px 0 rgba(133, 140, 163, .55), -10px 8px 0 rgba(133, 140, 163, .42);
+      animation: bob 3.2s ease-in-out infinite;
+    }
+
+    .bad-cloud.popped {
+      background: #ff9fbd;
+      box-shadow: 0 0 0 transparent;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform .28s ease, opacity .28s ease;
+      pointer-events: none;
+    }
+
+    @keyframes bob {
+      50% { translate: 0 -12px; }
+    }
+
+    .progress {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .65);
+      margin-top: 16px;
+    }
+
+    .progress span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff78a8, #ffc56f);
+      transition: width .35s ease;
+    }
+
+    .jar-wrap {
+      display: grid;
+      place-items: center;
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .jar {
+      width: min(270px, 70vw);
+      height: 300px;
+      border: 8px solid rgba(255, 255, 255, .78);
+      border-top-width: 18px;
+      border-radius: 36px 36px 76px 76px;
+      background:
+        radial-gradient(circle at 32% 42%, #ffcfdf 0 7%, transparent 7.5%),
+        radial-gradient(circle at 62% 50%, #d9c7ff 0 7%, transparent 7.5%),
+        radial-gradient(circle at 44% 64%, #ffd8b8 0 7%, transparent 7.5%),
+        rgba(255, 255, 255, .32);
+      box-shadow: inset 0 0 35px rgba(255, 255, 255, .62), var(--shadow);
+      position: relative;
+    }
+
+    .jar::after {
+      content: "promise jar";
+      position: absolute;
+      inset-inline: 42px;
+      top: 94px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 248, 237, .82);
+      color: #bd5a80;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .chat-window {
+      max-width: 620px;
+      margin: 28px auto 0;
+      min-height: 470px;
+      border-radius: 24px;
+      background: rgba(244, 255, 248, .7);
+      border: 1px solid rgba(255, 255, 255, .86);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      align-self: flex-start;
+      border-radius: 18px 18px 18px 5px;
+      background: white;
+      padding: 11px 14px;
+      color: #694856;
+      box-shadow: 0 8px 18px rgba(91, 62, 75, .09);
+      animation: bubbleIn .22s ease both;
+    }
+
+    .typing {
+      width: 62px;
+      display: none;
+    }
+
+    .typing span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c94d7c;
+      margin: 0 2px;
+      animation: dot 1s ease-in-out infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: .14s; }
+    .typing span:nth-child(3) { animation-delay: .28s; }
+
+    @keyframes dot {
+      50% { transform: translateY(-5px); opacity: .5; }
+    }
+
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-wrap {
+      display: grid;
+      place-items: center;
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .envelope {
+      width: min(620px, 100%);
+      min-height: 250px;
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, transparent 49%, rgba(255, 164, 191, .75) 50%),
+        linear-gradient(215deg, transparent 49%, rgba(255, 210, 224, .82) 50%),
+        #fff5f8;
+      border: 1px solid rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .letter {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .88);
+      padding: 0 22px;
+      transition: max-height .7s ease, opacity .5s ease, padding .5s ease;
+    }
+
+    .envelope.open .letter {
+      max-height: 720px;
+      opacity: 1;
+      padding: 22px;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .74);
+      border: 1px solid rgba(255, 255, 255, .9);
+      box-shadow: 0 12px 34px rgba(119, 71, 92, .17);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav a,
+    .music-toggle,
+    .secret-heart {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      text-decoration: none;
+      background: rgba(255, 248, 237, .74);
+      color: #c94d7c;
+    }
+
+    .music-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 22;
+      box-shadow: var(--shadow);
+    }
+
+    .secret-heart {
+      position: fixed;
+      left: 16px;
+      bottom: 88px;
+      z-index: 22;
+      width: 34px;
+      height: 34px;
+      opacity: .55;
+      font-size: .9rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 82px;
+      z-index: 40;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      max-width: min(92vw, 420px);
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: var(--shadow);
+      color: #b94d78;
+      font-weight: 900;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 12px;
+      border-radius: 2px;
+      z-index: 45;
+      pointer-events: none;
+      animation: fall 950ms ease-out forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translate(var(--x), 120vh) rotate(680deg); opacity: 0; }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding-inline: 14px;
+      }
+
+      .section-card {
+        border-radius: 18px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .mood-card,
+      .gift,
+      .plan-card {
+        min-height: 126px;
+        padding: 14px;
+      }
+
+      .nav a {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" aria-hidden="true">
+    <div class="floaty heart" style="left:8%; top:16%; --size:22px; --speed:10s; --color:#ff9fbd;"></div>
+    <div class="floaty cloud" style="left:70%; top:13%; --size:74px; --speed:13s;"></div>
+    <div class="floaty star" style="left:26%; top:62%; --size:28px; --speed:11s;">✦</div>
+    <div class="floaty heart" style="left:84%; top:72%; --size:18px; --speed:9s; --color:#d9c7ff;"></div>
+    <div class="floaty cloud" style="left:9%; top:78%; --size:56px; --speed:14s;"></div>
+  </div>
+
+  <button class="music-toggle" id="musicBtn" title="Play soft music" aria-label="Play soft music">♪</button>
+  <button class="secret-heart" id="secretHeart" title="Secret heart" aria-label="Secret heart">♡</button>
+
+  <div class="welcome" id="welcome">
+    <div class="welcome-card">
+      <h1>Hey love</h1>
+      <p class="lead">I know today may feel a little heavy. So I made this tiny place on the internet just for you.</p>
+      <button class="primary-btn" id="openKit">Open your smile kit</button>
+      <p class="tiny">Warning: May cause smiling, blushing, and missing me.</p>
+    </div>
+  </div>
+
+  <main>
+    <section id="home">
+      <div class="container section-card center">
+        <h2>Emergency Smile Kit</h2>
+        <p class="lead">Made only for you. Open whenever your heart feels tired, dramatic, quiet, or in need of extra love.</p>
+        <div class="actions">
+          <a class="primary-btn" href="#mood">Start the rescue mission</a>
+          <a class="soft-btn" href="#hug">I need a hug first</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mood">
+      <div class="container section-card center">
+        <h2>What kind of sad are we dealing with today?</h2>
+        <p>Pick one. I have a tiny love prescription ready.</p>
+        <div class="grid mood-grid" id="moodGrid"></div>
+        <div class="typed-box" id="moodMessage">Your comfort message will appear here.</div>
+      </div>
+    </section>
+
+    <section id="hug">
+      <div class="container section-card center">
+        <h2>Press this when you need a hug</h2>
+        <div class="hug-zone">
+          <button class="big-heart" id="mainHeart" aria-label="Main hug heart"><span class="hug-face">🤗</span></button>
+          <button class="primary-btn" id="hugBtn">Give me a hug</button>
+          <div class="hug-result" id="hugText">One virtual hug is waiting politely.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="container section-card center">
+        <h2>Some reasons why you are my favorite person</h2>
+        <p>Tap the cards. They are small, but they are carrying a lot of feelings.</p>
+        <div class="actions"><button class="soft-btn" id="randomReasonBtn">Tell me one reason</button></div>
+        <div class="random-reason" id="randomReason">A random reason will land here with confetti.</div>
+        <div class="grid reasons-grid" id="reasonsGrid"></div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="container section-card center">
+        <h2>Our little memory lane</h2>
+        <p>Some moments already happened. Some are waiting for us, smiling in the future.</p>
+        <div class="memory-strip" id="memoryStrip"></div>
+      </div>
+    </section>
+
+    <section id="gifts">
+      <div class="container section-card center">
+        <h2>Pick a gift. Each one has something for you.</h2>
+        <div class="grid" id="giftGrid"></div>
+      </div>
+    </section>
+
+    <section id="game">
+      <div class="container section-card center">
+        <h2>Destroy the Bad Mood</h2>
+        <p>Tap every cloud. I have authorized strict action against sadness.</p>
+        <div class="game-board" id="gameBoard"></div>
+        <div class="progress"><span id="gameProgress"></span></div>
+        <div class="game-complete" id="gameComplete">Bad mood status: still suspicious.</div>
+      </div>
+    </section>
+
+    <section id="promise">
+      <div class="container section-card center">
+        <h2>Promise jar</h2>
+        <p>Pick one note whenever you need a reminder that you do not have to pretend with me.</p>
+        <div class="jar-wrap">
+          <div class="jar" id="jar"></div>
+          <button class="primary-btn" id="promiseBtn">Pick a promise</button>
+          <div class="promise-note" id="promiseNote">A folded promise is waiting inside.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat">
+      <div class="container section-card center">
+        <h2>A few messages from me</h2>
+        <button class="primary-btn" id="startChat">Start messages</button>
+        <div class="chat-window" id="chatWindow">
+          <div class="bubble typing" id="typing"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container section-card center">
+        <h2>Things I still want to do with you</h2>
+        <div class="grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="container section-card center">
+        <h2>Before you close this...</h2>
+        <div class="letter-wrap">
+          <div class="envelope" id="envelope">
+            <div>
+              <button class="primary-btn" id="openLetter">Open letter</button>
+              <div class="letter">
+                <p><strong>My love,</strong></p>
+                <p>I know I cannot remove every problem from your life, but I want to be someone who makes things feel a little easier.</p>
+                <p>Your sadness matters to me. Your mood matters to me. You matter to me.</p>
+                <p>Even on days when you do not feel your best, you are still special, still beautiful, still loved, and still my favorite person.</p>
+                <p>So breathe slowly. Drink some water. Rest a little. And remember that this bad day is temporary.</p>
+                <p>I am proud of you.<br>I care about you.<br>And I love you more than this website can explain.</p>
+                <p><strong>Yours,<br>Rizwan ❤️</strong></p>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="primary-btn" href="https://wa.me/?text=Okay%2C%20I%20smiled%20a%20little%20%E2%9D%A4%EF%B8%8F" target="_blank" rel="noopener">Send me a smile</a>
+            <a class="soft-btn" href="#hug">I need more hugs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Quick navigation">
+    <a href="#home" title="Home">🏠</a>
+    <a href="#hug" title="Hug">🤗</a>
+    <a href="#memories" title="Memories">📸</a>
+    <a href="#gifts" title="Gifts">🎁</a>
+    <a href="#letter" title="Letter">💌</a>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const moodGrid = $("#moodGrid");
+    const moodMessage = $("#moodMessage");
+    const reasonsGrid = $("#reasonsGrid");
+    const randomReason = $("#randomReason");
+    const giftGrid = $("#giftGrid");
+    const gameBoard = $("#gameBoard");
+    const gameProgress = $("#gameProgress");
+    const gameComplete = $("#gameComplete");
+    const toast = $("#toast");
+
+    const moods = [
+      ["🥺", "A little sad", "Even a little sadness is important to me. Come here, let me make it lighter."],
+      ["😭", "Very sad", "Okay, emergency mode activated. You do not have to handle this alone. I am with you."],
+      ["💭", "Missing you", "I miss you too. More than I say, more than you know."],
+      ["😴", "Tired", "Rest, baby. You do not need to earn softness. You deserve it already."],
+      ["🧠", "Overthinking", "Pause. Breathe. Not every thought deserves your energy. You are safe, loved, and not alone."],
+      ["🤗", "Need a hug", "No application required. Unlimited hugs approved immediately."],
+      ["🙂", "Just want to smile", "Then this entire page has one serious job: make that little smile appear."]
+    ];
+
+    const reasons = [
+      "Your smile is my favorite thing.",
+      "You make normal days feel special.",
+      "I love the way you care.",
+      "You are cute even when you are angry.",
+      "You make me feel lucky.",
+      "I love talking to you.",
+      "Your presence makes everything better.",
+      "You are stronger than you think.",
+      "I am proud of you.",
+      "You are my comfort person.",
+      "You make me want to become better.",
+      "I love your little expressions.",
+      "I love how you understand things.",
+      "I love your voice.",
+      "I love your heart.",
+      "You are beautiful inside and outside.",
+      "You make me smile randomly.",
+      "You are my safest feeling.",
+      "You are very special to me.",
+      "I choose you again and again.",
+      "You turn silence into comfort.",
+      "You make my heart softer.",
+      "Your laugh can reset my whole mood.",
+      "You are precious on easy days and hard days.",
+      "You feel like home to me."
+    ];
+
+    const memories = [
+      ["💬", "First conversation", "I still remember how it started. I did not know then that you would become this important to me."],
+      ["😂", "First laugh", "This was the moment I realized your laugh is dangerous. It can make me forget everything."],
+      ["📷", "Favorite photo", "This picture is special because you look exactly like home to me."],
+      ["😤", "A cute fight", "Even our small fights are special, because at the end I still want only you."],
+      ["🌙", "A quiet moment", "Some memories are not loud. They just sit inside my heart and stay warm."],
+      ["✨", "A future memory", "This one has not happened yet. Someday, we will sit together and laugh about this sad day too."]
+    ];
+
+    const gifts = [
+      ["💐", "Compliment", "You are prettier than your mirror tells you."],
+      ["🚨", "Joke", "Your sadness has been reported to me. Strict action will be taken."],
+      ["😘", "Kiss", "One forehead kiss sent. Delivery time: instantly."],
+      ["🌤️", "Motivation", "This moment is heavy, but you are stronger than this moment."],
+      ["🧁", "Cute truth", "I like you even when you are sad, angry, sleepy, or dramatic."],
+      ["🔐", "Secret message", "You are my favorite part of every day."]
+    ];
+
+    const clouds = [
+      ["Stress", "Stress deleted successfully."],
+      ["Overthinking", "Not every thought is true, my love."],
+      ["Sadness", "Sadness reduced by 20%."],
+      ["Tension", "Tiny shoulders, big strength. Relax a little."],
+      ["Bad mood", "Bad mood popped. Very satisfying."],
+      ["Loneliness", "You are not alone. I am with you."],
+      ["Negative thoughts", "Rejected. Return to sender."]
+    ];
+
+    const promises = [
+      "I promise to listen when you are upset.",
+      "I promise to remind you how special you are.",
+      "I promise to annoy you until you smile.",
+      "I promise to be patient with you.",
+      "I promise to care even on your difficult days.",
+      "I promise to choose you even when things are not perfect.",
+      "I promise your sadness will never be boring to me.",
+      "I promise I will always try to understand you.",
+      "I promise you do not have to pretend to be okay with me.",
+      "I promise to be your safe place."
+    ];
+
+    const chatMessages = [
+      "Hey baby",
+      "I heard someone is sad today",
+      "That is illegal without informing me",
+      "So I made this emergency smile kit",
+      "First, take a deep breath",
+      "Second, remember that I love you",
+      "Third, smile a little",
+      "Fourth, send me proof 😌",
+      "Also: emergency extra hug is already approved ❤️"
+    ];
+
+    const plans = [
+      ["🚶", "Go on a peaceful walk."],
+      ["🎬", "Watch a movie together."],
+      ["🍜", "Eat your favorite food."],
+      ["📸", "Take cute pictures."],
+      ["🤝", "Sit quietly and hold hands."],
+      ["🧳", "Travel somewhere beautiful."],
+      ["🏆", "Celebrate your small wins."],
+      ["😂", "Make you laugh after a bad day."],
+      ["🎧", "Listen to your random stories."],
+      ["🌷", "Build many more memories with you."]
+    ];
+
+    function typeText(target, text) {
+      target.textContent = "";
+      let index = 0;
+      const tick = () => {
+        target.textContent += text[index] || "";
+        index += 1;
+        if (index <= text.length) setTimeout(tick, 24);
+      };
+      tick();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 3300);
+    }
+
+    function burstConfetti(amount = 34) {
+      const colors = ["#ff78a8", "#ffc56f", "#d9c7ff", "#c8ecff", "#fff8ed"];
+      for (let i = 0; i < amount; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.top = `${Math.random() * 18}vh`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--x", `${(Math.random() - .5) * 260}px`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1050);
+      }
+    }
+
+    $("#openKit").addEventListener("click", () => {
+      document.body.classList.add("opened");
+      setTimeout(() => $("#mood").scrollIntoView({ behavior: "smooth" }), 420);
+    });
+
+    moods.forEach(([emoji, label, message]) => {
+      const card = document.createElement("button");
+      card.className = "mood-card";
+      card.innerHTML = `<span class="emoji">${emoji}</span><strong>${label}</strong>`;
+      card.addEventListener("click", () => {
+        moodGrid.classList.add("has-choice");
+        moodGrid.querySelectorAll(".mood-card").forEach((item) => item.classList.remove("selected"));
+        card.classList.add("selected");
+        typeText(moodMessage, message);
+        burstConfetti(12);
+      });
+      moodGrid.appendChild(card);
+    });
+
+    $("#hugBtn").addEventListener("click", () => {
+      let count = 5;
+      const hugText = $("#hugText");
+      document.body.style.backgroundColor = "#fff2de";
+      hugText.innerHTML = `Close your eyes for 5 seconds.<br>Imagine I am holding your hand.<br><strong>${count}</strong>`;
+      if (navigator.vibrate) navigator.vibrate([70, 60, 70]);
+      const timer = setInterval(() => {
+        count -= 1;
+        hugText.innerHTML = count
+          ? `You are safe.<br>You are loved.<br>I am here.<br><strong>${count}</strong>`
+          : "Hug delivered successfully ❤️";
+        if (!count) {
+          clearInterval(timer);
+          burstConfetti(28);
+        }
+      }, 1000);
+    });
+
+    let heartTaps = 0;
+    $("#mainHeart").addEventListener("click", () => {
+      heartTaps += 1;
+      if (heartTaps === 5) {
+        showToast("Emergency extra love unlocked: 10 extra hugs, 5 forehead kisses, unlimited care.");
+        burstConfetti(42);
+        heartTaps = 0;
+      }
+    });
+
+    reasons.forEach((reason, index) => {
+      const card = document.createElement("button");
+      card.className = "reason-card";
+      card.innerHTML = `<span class="reason-inner"><span class="reason-front">Tap to reveal</span><span class="reason-back">Reason #${index + 1}: ${reason}</span></span>`;
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+      reasonsGrid.appendChild(card);
+    });
+
+    $("#randomReasonBtn").addEventListener("click", () => {
+      const reason = reasons[Math.floor(Math.random() * reasons.length)];
+      randomReason.textContent = reason;
+      burstConfetti(30);
+    });
+
+    memories.forEach(([icon, title, text], index) => {
+      const card = document.createElement("article");
+      card.className = "memory";
+      card.style.setProperty("--tilt", `${index % 2 ? 2.4 : -2.2}deg`);
+      card.innerHTML = `<div class="photo">${icon}</div><h3>${title}</h3><p>${text}</p>`;
+      $("#memoryStrip").appendChild(card);
+    });
+
+    gifts.forEach(([emoji, title, message]) => {
+      const gift = document.createElement("button");
+      gift.className = "gift";
+      gift.innerHTML = `<span class="emoji">${emoji}</span><strong>${title}</strong><p>Tap to open</p>`;
+      gift.addEventListener("click", () => {
+        gift.classList.add("opened");
+        gift.innerHTML = `<span class="emoji">${emoji}</span><strong>${title}</strong><p>${message}</p>`;
+        burstConfetti(22);
+      });
+      giftGrid.appendChild(gift);
+    });
+
+    let popped = 0;
+    clouds.forEach(([label, message], index) => {
+      const cloud = document.createElement("button");
+      cloud.className = "bad-cloud";
+      cloud.textContent = label;
+      cloud.style.left = `${8 + (index * 13) % 72}%`;
+      cloud.style.top = `${18 + (index * 27) % 58}%`;
+      cloud.style.animationDelay = `${index * .21}s`;
+      cloud.addEventListener("click", () => {
+        if (cloud.classList.contains("popped")) return;
+        cloud.textContent = "❤️";
+        cloud.classList.add("popped");
+        popped += 1;
+        const percent = Math.round((popped / clouds.length) * 100);
+        gameProgress.style.width = `${percent}%`;
+        gameComplete.textContent = message;
+        if (popped === clouds.length) {
+          gameComplete.textContent = "Mission complete. Bad mood destroyed. Smile loading... 100%.";
+          burstConfetti(50);
+        }
+      });
+      gameBoard.appendChild(cloud);
+    });
+
+    $("#promiseBtn").addEventListener("click", () => {
+      const note = promises[Math.floor(Math.random() * promises.length)];
+      $("#jar").animate(
+        [{ transform: "rotate(0deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(3deg)" }, { transform: "rotate(0deg)" }],
+        { duration: 360, easing: "ease-in-out" }
+      );
+      typeText($("#promiseNote"), note);
+      burstConfetti(16);
+    });
+
+    let chatStarted = false;
+    $("#startChat").addEventListener("click", () => {
+      if (chatStarted) return;
+      chatStarted = true;
+      const typing = $("#typing");
+      const chatWindow = $("#chatWindow");
+      let index = 0;
+      const sendNext = () => {
+        if (index >= chatMessages.length) {
+          typing.style.display = "none";
+          return;
+        }
+        typing.style.display = "block";
+        chatWindow.appendChild(typing);
+        setTimeout(() => {
+          typing.style.display = "none";
+          const bubble = document.createElement("div");
+          bubble.className = "bubble";
+          bubble.textContent = `Me: ${chatMessages[index]}`;
+          chatWindow.insertBefore(bubble, typing);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+          index += 1;
+          setTimeout(sendNext, 520);
+        }, 720);
+      };
+      sendNext();
+    });
+
+    plans.forEach(([icon, text]) => {
+      const card = document.createElement("button");
+      card.className = "plan-card";
+      card.innerHTML = `<span class="emoji">${icon}</span><strong>${text}</strong>`;
+      card.addEventListener("click", () => {
+        card.innerHTML = `<span class="emoji">${icon}</span><strong>${text}</strong><p>Coming soon with you ❤️</p>`;
+      });
+      $("#plansGrid").appendChild(card);
+    });
+
+    $("#openLetter").addEventListener("click", () => {
+      $("#envelope").classList.add("open");
+      burstConfetti(30);
+    });
+
+    $("#secretHeart").addEventListener("click", () => {
+      showToast("You found the secret message: I love you more than you think.");
+      burstConfetti(24);
+    });
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioContext;
+    let musicOn = false;
+    let musicTimer;
+    function playSoftNote() {
+      if (!audioContext || !musicOn) return;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = [392, 440, 523, 587][Math.floor(Math.random() * 4)];
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + .08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.2);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 1.25);
+    }
+
+    $("#musicBtn").addEventListener("click", async () => {
+      if (!AudioContext) {
+        showToast("Soft music is not supported in this browser, but love still is.");
+        return;
+      }
+      audioContext ||= new AudioContext();
+      if (audioContext.state === "suspended") await audioContext.resume();
+      musicOn = !musicOn;
+      $("#musicBtn").textContent = musicOn ? "Ⅱ" : "♪";
+      if (musicOn) {
+        playSoftNote();
+        musicTimer = setInterval(playSoftNote, 1600);
+      } else {
+        clearInterval(musicTimer);
+      }
+    });
+
+    setInterval(() => {
+      const notes = ["Reminder: You are cute.", "Tiny alert: I am proud of you.", "Status update: still my favorite person.", "Breaking news: you deserve softness."];
+      showToast(notes[Math.floor(Math.random() * notes.length)]);
+    }, 36000);
+  </script>
+</body>
+</html>
